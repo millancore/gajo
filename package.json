@@ -1,0 +1,25 @@
+{
+  "name": "p2p-pages",
+  "version": "0.1.0",
+  "description": "Páginas estáticas P2P entre amigos, sin hosting ni dominio",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "start:wayland": "electron . --ozone-platform-hint=auto --enable-features=WaylandWindowDecorations"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0"
+  },
+  "dependencies": {
+    "b4a": "^1.6.6",
+    "compact-encoding": "^2.19.2",
+    "corestore": "^6.18.4",
+    "hypercore-crypto": "^3.7.0",
+    "hyperdrive": "^11.13.3",
+    "protomux": "^3.11.0",
+    "hyperswarm": "^4.8.4",
+    "localdrive": "^1.12.1",
+    "mirror-drive": "1.14.0",
+    "z32": "^1.1.0"
+  }
+}

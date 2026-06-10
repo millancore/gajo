@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Páginas P2P</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <!-- ===== Barra lateral ===== -->
+    <aside id="sidebar">
+      <header id="brand">
+        <span class="brand-mark">⬡</span>
+        <h1>Páginas P2P</h1>
+      </header>
+
+      <section class="panel">
+        <h2>Mi sitio</h2>
+        <div class="site-row" id="my-site-row">
+          <span class="seal" id="my-seal"></span>
+          <div class="site-info">
+            <code id="my-key" title="Tu dirección en la red">…</code>
+            <button class="ghost" id="copy-key">Copiar clave</button>
+          </div>
+        </div>
+        <div class="folder-row">
+          <span id="folder-label" class="muted">Sin carpeta elegida</span>
+          <button id="choose-folder">Elegir carpeta</button>
+        </div>
+        <button id="publish" class="primary" disabled>Publicar</button>
+        <p id="publish-status" class="muted small"></p>
+      </section>
+
+      <section class="panel">
+        <h2>Grupos</h2>
+        <input id="my-name" placeholder="Tu nombre (visible al grupo)" autocomplete="off" maxlength="40">
+        <ul id="group-list"></ul>
+        <form id="create-group-form">
+          <input id="new-group-name" placeholder="Nombre del grupo" autocomplete="off">
+          <button type="submit">Crear grupo</button>
+        </form>
+        <form id="join-group-form">
+          <input id="join-group-code" placeholder="Código de invitación" autocomplete="off" spellcheck="false">
+          <button type="submit">Unirse con código</button>
+        </form>
+        <p id="group-error" class="error small"></p>
+      </section>
+
+      <section class="panel grow">
+        <h2>Amigos</h2>
+        <ul id="friend-list"></ul>
+        <form id="add-friend-form">
+          <input id="friend-name" placeholder="Nombre" autocomplete="off">
+          <input id="friend-key" placeholder="Clave (z32)" autocomplete="off" spellcheck="false">
+          <button type="submit">Agregar amigo</button>
+        </form>
+        <p id="friend-error" class="error small"></p>
+      </section>
+
+      <footer id="net-status">
+        <span class="dot" id="peer-dot"></span>
+        <span id="peer-count">0 peers conectados</span>
+      </footer>
+    </aside>
+
+    <!-- ===== Área principal ===== -->
+    <main id="main">
+      <nav id="tabs">
+        <button class="tab active" data-tab="code">Código</button>
+        <button class="tab" data-tab="preview">Vista previa</button>
+        <span class="tab-spacer"></span>
+        <span id="viewing-label" class="muted small"></span>
+      </nav>
+
+      <!-- Pestaña Código -->
+      <section class="tab-body active" id="tab-code">
+        <div id="file-pane">
+          <div id="file-list"></div>
+          <button class="ghost" id="new-file">+ Nuevo archivo</button>
+        </div>
+        <div id="editor-pane">
+          <div id="editor-bar">
+            <span id="current-file" class="muted">Ningún archivo abierto</span>
+            <button id="save-file" class="primary" disabled>Guardar (Ctrl+S)</button>
+          </div>
+          <textarea id="code-editor" spellcheck="false" placeholder="Elige una carpeta y abre un archivo para editar…"></textarea>
+        </div>
+      </section>
+
+      <!-- Pestaña Vista previa -->
+      <section class="tab-body" id="tab-preview">
+        <div id="preview-bar">
+          <button id="reload-preview" class="ghost">⟳ Recargar</button>
+          <code id="preview-url" class="muted small"></code>
+        </div>
+        <iframe id="preview-frame" sandbox="allow-scripts allow-same-origin"></iframe>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
